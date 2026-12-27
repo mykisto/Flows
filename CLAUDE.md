@@ -89,3 +89,11 @@ Solo designer; becomes a portfolio case study — keep the reasoning explicit th
 ## Decision log
 
 > **Maintaining [`DECISION-LOG.md`](DECISION-LOG.md) — the authoritative, append-only record:** When superseding, revisiting, reversing, or dropping a decision, change only the affected (earlier) entry's status line. Every entry keeps the same fields, so the link lives in that status (`Superseded by #N` / `Revisited in #N`), never in an extra field on the newer entry. Never alter the original Decision, Why, or Alternatives text of a past entry. If a past decision's reasoning now looks wrong, that's exactly what should be preserved - add a new entry explaining the change, don't edit the old one.
+
+## Working in the cloud
+
+- A cloud machine starts from a fresh clone: run `npm ci` first. Before calling work done, use the `/verify` skill (types, lint, build, then the running app).
+- Deliver a branch and a draft pull request. Never merge a pull request or push to `main` unless the owner asks for it.
+- If access, a file or a decision is missing, say exactly what and stop at that step. Don't guess or stub it.
+- Reply to the owner in Ukrainian, short, outcome first. No em or en dashes anywhere: chat, code, commits, pull requests.
+- Prefer the simplest change that works, reuse what the code already has, and leave adjacent code alone.
