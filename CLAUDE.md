@@ -90,18 +90,10 @@ Solo designer; becomes a portfolio case study — keep the reasoning explicit th
 
 > **Maintaining [`DECISION-LOG.md`](DECISION-LOG.md) — the authoritative, append-only record:** When superseding, revisiting, reversing, or dropping a decision, change only the affected (earlier) entry's status line. Every entry keeps the same fields, so the link lives in that status (`Superseded by #N` / `Revisited in #N`), never in an extra field on the newer entry. Never alter the original Decision, Why, or Alternatives text of a past entry. If a past decision's reasoning now looks wrong, that's exactly what should be preserved - add a new entry explaining the change, don't edit the old one.
 
-The list below is a snapshot of key calls; the log holds the full set.
+## Working in the cloud
 
-1. **Build directly in code** (not Figma-first) — the real build is both the portfolio artifact and what the usability test runs on.
-2. **No-account default for low friction, not trust; sharing/sync as a user-selectable stance** (IndexedDB; opt-in account + broker sync for users who prefer automation) — the default is no sign-up wall and feeds that work without an account, with privacy a side-benefit, not the reason. Survey: 37% have abandoned an app over data demands, but 50% are fine with bank/broker apps and 0% name distrust as their top pain. Blanket aggregation/sync deferred.
-3. **Asset model splits price-tracked vs manually-valued** — clean basis for how valuation and the 30-day change behave per type.
-4. **Live price for crypto & stocks/ETFs; OVDP & Inzhur now feed-feasible (auto-pulled in the prototype)** — a firsthand teardown confirmed live data exists for both (and they're the ~95% beachhead core); real estate & deposits stay manual. Revises the earlier "OVDP & Inzhur manual but feed-ready" call.
-5. **30-day change shown only where real data exists** (fetched or snapshot) — never fabricate a number; protects trust.
-6. **Realized income = scheduled payouts auto-roll to realized silently, surfaced as a "you got paid" greeting on return; corrections via a persistent make-changes flow** — low labor, a delight on the way in, and one obvious place to fix what automation can't see.
-7. **Income and current position are co-equal, user-switchable lenses; P&L stays in holding detail** — survey showed forward income is a latent delight (53% already track it) while consolidation + upkeep is the named adoption pain. Revises the earlier "income leads; P&L secondary" call.
-8. **CSV import = auto-detect + remap fallback** — a true bridge from Excel without full column-mapping complexity (a bridge, not a differentiator — competitors match it).
-9. **FX auto-fetched daily** — keeps fresh prices from pairing with a stale rate; live-tick FX is unnecessary.
-10. **AI-assisted import adopted** — optional power path on top of CSV; BYOK to the user's own LLM now, on-device later, so no Flows server sees the data. Reverses the earlier "no AI import" call (DECISION-LOG #32).
-11. **Beachhead survey (N=30) run before user testing** — confirms multi-asset fragmentation and the spreadsheet incumbent; redirects the wedge toward *ongoing automation* (upkeep + consolidation is the named pain, forward income a latent delight); first direct beachhead evidence.
-12. **Opt-in broker sync as one option on a control↔automation spectrum** — manual / CSV / sync; sync pulls the holdings list, our feeds keep prices fresh. Pairs with #2 (trust is the user's choice).
-13. **In-UI EN↔UA language switch** — Ukrainian for the Inzhur usability tests, English for the portfolio; one easy toggle.
+- A cloud machine starts from a fresh clone: run `npm ci` first. Before calling work done, use the `/verify` skill (types, lint, build, then the running app).
+- Deliver a branch and a draft pull request. Never merge a pull request or push to `main` unless the owner asks for it.
+- If access, a file or a decision is missing, say exactly what and stop at that step. Don't guess or stub it.
+- Reply to the owner in Ukrainian, short, outcome first. No em or en dashes anywhere: chat, code, commits, pull requests.
+- Prefer the simplest change that works, reuse what the code already has, and leave adjacent code alone.
